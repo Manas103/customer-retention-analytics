@@ -54,7 +54,8 @@ def run_split(r, con, CALIB_END, HOLDOUT_DAYS, kind, n_boot) -> dict:
     r.line(f"customers: {len(df):,}; with a repeat purchase day in calibration: {(df.frequency > 0).sum():,}")
     r.line(f"holdout: {int((df.holdout_purchases > 0).sum()):,} of them bought again; "
            f"actual purchase days {int(df.holdout_purchases.sum()):,}, revenue {df.holdout_revenue.sum():,.2f}")
-    bgf, ggf = clv.fit(df)
+    bgf, ggf, pen = clv.fit(df)
+    r.line(f"fit: maximum likelihood, L2 penalizer {pen}" + (" (unpenalized fit did not converge)" if pen else ""))
     r.line("BG/NBD parameters: " + ", ".join(f"{k}={v:.4f}" for k, v in bgf.params_.items()))
     r.line("Gamma-Gamma parameters: " + ", ".join(f"{k}={v:.4f}" for k, v in ggf.params_.items()))
     rep = df[(df.frequency > 0) & (df.monetary_value > 0)]

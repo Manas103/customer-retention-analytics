@@ -10,6 +10,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from lifetimes import BetaGeoFitter, GammaGammaFitter
+from lifetimes.utils import ConvergenceError
 
 SUMMARY_SQL = """
 with days as (
@@ -56,11 +57,21 @@ def summary(con, calib_end: str, holdout_days: int) -> pd.DataFrame:
     return df
 
 
-def fit(df: pd.DataFrame, penalizer: float = 0.0):
-    bgf = BetaGeoFitter(penalizer_coef=penalizer).fit(df["frequency"], df["recency"], df["T"])
+def fit(df: pd.DataFrame, penalizers=(0.0, 0.001, 0.01, 0.1)):
+    """Unpenalized maximum likelihood first. If BG/NBD does not converge (on small samples the
+    dropout parameters run to the boundary of no dropout at all), retry with growing L2 penalizers;
+    the caller reports which one was used. The full data converges unpenalized."""
+    for penalizer in penalizers:
+        try:
+            bgf = BetaGeoFitter(penalizer_coef=penalizer).fit(df["frequency"], df["recency"], df["T"])
+            break
+        except ConvergenceError:
+            continue
+    else:
+        raise ConvergenceError(f"BG/NBD did not converge with any penalizer in {penalizers}")
     rep = df[(df["frequency"] > 0) & (df["monetary_value"] > 0)]
     ggf = GammaGammaFitter(penalizer_coef=penalizer).fit(rep["frequency"], rep["monetary_value"])
-    return bgf, ggf
+    return bgf, ggf, penalizer
 
 
 def predict(bgf, ggf, df: pd.DataFrame, horizon_days: int) -> pd.DataFrame:

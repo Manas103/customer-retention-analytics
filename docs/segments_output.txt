@@ -1,0 +1,69 @@
+
+== cohort retention (analytics.cohort_retention): share of each monthly cohort ordering k months later
+cohort_month  size     1     2     3     6     9    12
+  2009-12-01   951 0.348 0.333 0.423 0.376 0.361 0.376
+  2010-01-01   366 0.210 0.317 0.317 0.268 0.325 0.230
+  2010-02-01   374 0.235 0.227 0.294 0.193 0.278 0.150
+  2010-03-01   441 0.188 0.231 0.243 0.243 0.109 0.200
+  2010-04-01   294 0.190 0.190 0.160 0.276 0.109 0.143
+  2010-05-01   253 0.154 0.170 0.178 0.213 0.083 0.154
+  2010-06-01   267 0.176 0.187 0.206 0.127 0.112 0.150
+  2010-07-01   187 0.155 0.182 0.294 0.112 0.112 0.128
+  2010-08-01   162 0.198 0.290 0.327 0.099 0.123 0.148
+  2010-09-01   236 0.233 0.237 0.131 0.140 0.131 0.229
+  2010-10-01   369 0.257 0.149 0.125 0.133 0.095 0.192
+  2010-11-01   327 0.174 0.095 0.095 0.131 0.095 0.251
+  2010-12-01    77 0.091 0.052 0.091 0.052 0.039 0.026
+  2011-01-01    73 0.151 0.219 0.192 0.151 0.205   NaN
+  2011-02-01   126 0.159 0.167 0.190 0.159 0.183   NaN
+  2011-03-01   178 0.180 0.213 0.191 0.208 0.096   NaN
+  2011-04-01   106 0.245 0.198 0.198 0.179   NaN   NaN
+  2011-05-01   113 0.239 0.239 0.159 0.257   NaN   NaN
+  2011-06-01   107 0.234 0.215 0.271 0.084   NaN   NaN
+  2011-07-01   101 0.208 0.297 0.277   NaN   NaN   NaN
+  2011-08-01   107 0.262 0.290 0.262   NaN   NaN   NaN
+  2011-09-01   185 0.276 0.384 0.151   NaN   NaN   NaN
+  2011-10-01   221 0.317 0.158   NaN   NaN   NaN   NaN
+  2011-11-01   190 0.142   NaN   NaN   NaN   NaN   NaN
+  2011-12-01    27   NaN   NaN   NaN   NaN   NaN   NaN
+month-1 retention, cohorts Jan 2010 onward, size-weighted: 0.209 (976 of 4,670 customers, 22 cohorts)
+month-3 retention, cohorts Jan 2010 onward, size-weighted: 0.211 (899 of 4,264 customers, 20 cohorts)
+month-6 retention, cohorts Jan 2010 onward, size-weighted: 0.184 (728 of 3,949 customers, 17 cohorts)
+month-12 retention, cohorts Jan 2010 onward, size-weighted: 0.184 (604 of 3,276 customers, 11 cohorts)
+Dec 2009 cohort (mostly pre-existing customers) month-1 retention: 0.348 of 951
+
+== RFM segments (analytics.customer_rfm, quintile rules, snapshot 2011-12-09): 5,838 customers
+    rfm_segment  customers        revenue  customer_share  revenue_share
+      champions       1464 11,472,820.950           0.251          0.703
+          loyal       1214  2,360,725.410           0.208          0.145
+        at_risk        824  1,410,380.950           0.141          0.086
+    hibernating       1512    638,185.090           0.259          0.039
+         recent        442    237,668.860           0.076          0.015
+needs_attention        382    200,790.880           0.065          0.012
+
+== k-means on standardized log(recency), log(orders), log(net revenue): choosing k
+ k  silhouette   inertia    gmm_bic
+ 2      0.4382 8587.7900 37091.0689
+ 3      0.3457 6380.9643 36510.3924
+ 4      0.3621 4980.7508 20046.0324
+ 5      0.3383 4163.3639 19752.4372
+ 6      0.3312 3619.9279 19532.2084
+ 7      0.2964 3241.4397 10499.9417
+ 8      0.2976 2951.0342  4349.4936
+ 9      0.2903 2710.9359 -2929.2118
+10      0.2892 2523.6957   221.2627
+best silhouette: k = 2 (0.4382); lowest Gaussian-mixture BIC: k = 9
+segments used: k = 4 (highest silhouette among k >= 3)
+for comparison, the k = 2 split:
+ segment                       name  customers  revenue_share  median_recency_days  median_orders  median_revenue
+       0 high-value active frequent       2298          0.871               23.000          8.000       2,783.150
+       1    lapsed one-or-two-order       3540          0.129              287.000          2.000         404.425
+share of customers with exactly 1 order: 0.276; log(orders) takes few distinct values, which lets mixture components collapse onto single order counts, so BIC is reported but not used to pick k
+check: at k = 9, 5 of 9 mixture components have orders-variance at the 1e-6 floor, 5 of them holding a single order count
+
+== k = 4 segments in business terms (sorted by revenue)
+ segment                       name  customers  customer_share  revenue_share  median_recency_days  median_orders  median_revenue
+       3 high-value active frequent       1173           0.201          0.736               16.000         13.000       4,861.720
+       0             cooling repeat       1465           0.251          0.164              179.000          4.000       1,429.950
+       1              active repeat       1233           0.211          0.063               23.000          3.000         712.040
+       2    lapsed one-or-two-order       1967           0.337          0.037              400.000          1.000         264.500

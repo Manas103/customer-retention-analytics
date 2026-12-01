@@ -1,0 +1,68 @@
+
+== raw file
+  source_sheet      n            first_ts             last_ts
+Year 2009-2010 525461 2009-12-01 07:45:00 2010-12-09 20:01:00
+Year 2010-2011 541910 2010-12-01 08:26:00 2011-12-09 12:50:00
+raw rows: 1,067,371
+
+== rows by status (int_lines_classified; precedence order in the model)
+        line_status  n_rows  n_rows_no_customer           value  share_of_raw
+               sale  996613              226021 19,047,172.4800        0.9337
+  overlap_duplicate   22523                7720    377,488.4500        0.0211
+             return   11924                 325   -174,353.7800        0.0112
+    exact_duplicate   11812                 136     54,228.4200        0.0111
+      reversed_sale    5983                   0    541,740.3600        0.0056
+           reversal    5983                   0   -541,740.3600        0.0056
+        non_product    5814                2154     75,712.1300        0.0054
+   stock_adjustment    3391                3391          0.0000        0.0032
+         zero_price    2571                2511          0.0000        0.0024
+        price_error     751                 743     54,616.9500        0.0007
+bad_debt_adjustment       6                   6   -147,614.0800        0.0000
+sheet overlap rows dropped (Dec 1-9 2010 present in both sheets): 22,523
+
+== missing customer id (in the cleaned fact)
+fact lines: 1,008,537; without customer id: 226,346 (22.4%)
+fact revenue: 18,872,818.70; from lines without customer id: 2,553,652.69 (13.5%)
+guest lines stay in the fact for product demand and are excluded from every customer analysis
+
+== cancellations
+cancellation lines (invoice prefix C, after de-duplication): 19,165
+matched to an identical earlier sale and removed with it: 5,983 pairs
+kept as returns (partial, or no matching sale in the data): 11,924
+
+== largest quantities and how they were handled
+  line_status invoice stock_code                    description  quantity  unit_price  customer_id          invoice_ts
+reversed_sale  581483      23843    PAPER CRAFT , LITTLE BIRDIE     80995        2.08        16446 2011-12-09 09:15:00
+     reversal C581484      23843    PAPER CRAFT , LITTLE BIRDIE    -80995        2.08        16446 2011-12-09 09:27:00
+reversed_sale  541431      23166 MEDIUM CERAMIC TOP STORAGE JAR     74215        1.04        12346 2011-01-18 10:01:00
+     reversal C541433      23166 MEDIUM CERAMIC TOP STORAGE JAR    -74215        1.04        12346 2011-01-18 10:17:00
+
+== price errors: unit price above 10x the product's median selling price
+lines: 751 (with a customer id: 8); value removed: 54,616.95
+invoice stock_code                    description  quantity  unit_price  median_unit_price  customer_id
+ 556444      22502 PICNIC BASKET WICKER 60 PIECES        60      649.50               5.95        15098
+ 556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
+ 511117      22644 CERAMIC CHERRY CAKE MONEY BANK         6       18.00               1.45        12471
+ 567656      40016  CHINESE DRAGON PAPER LANTERNS         2        8.29               0.42        14096
+C558726      17003             BROCADE RING PURSE        -1       57.60               0.29        16422
+
+== non-product codes
+non_product_category    n       value
+             postage 3789  433,410.51
+   manual_adjustment 1481  -75,781.57
+            discount  173  -12,879.63
+                 fee  152 -264,936.18
+             samples  101   -5,991.11
+             voucher  101    1,686.61
+                test   17      203.50
+
+== cleaned model
+fct_invoice_lines: 1,008,537
+fct_orders: 36,340
+dim_customer: 5,861
+customers_with_orders: 5,838
+dim_product: 4,901
+dim_date: 739
+
+== dbt build
+data tests: 37 / 37 pass

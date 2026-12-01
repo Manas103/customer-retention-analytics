@@ -1,0 +1,63 @@
+{
+  "raw_rows": 1067371,
+  "status": {
+    "sale": {
+      "rows": 996613,
+      "value": 19047172.48
+    },
+    "overlap_duplicate": {
+      "rows": 22523,
+      "value": 377488.45
+    },
+    "return": {
+      "rows": 11924,
+      "value": -174353.78
+    },
+    "exact_duplicate": {
+      "rows": 11812,
+      "value": 54228.42
+    },
+    "reversed_sale": {
+      "rows": 5983,
+      "value": 541740.36
+    },
+    "reversal": {
+      "rows": 5983,
+      "value": -541740.36
+    },
+    "non_product": {
+      "rows": 5814,
+      "value": 75712.13
+    },
+    "stock_adjustment": {
+      "rows": 3391,
+      "value": 0.0
+    },
+    "zero_price": {
+      "rows": 2571,
+      "value": 0.0
+    },
+    "price_error": {
+      "rows": 751,
+      "value": 54616.95
+    },
+    "bad_debt_adjustment": {
+      "rows": 6,
+      "value": -147614.08
+    }
+  },
+  "fact_lines": 1008537,
+  "fact_lines_no_customer": 226346,
+  "fact_revenue": 18872818.7,
+  "guest_revenue_share": 0.13530849475070728,
+  "fct_invoice_lines": 1008537,
+  "fct_orders": 36340,
+  "dim_customer": 5861,
+  "customers_with_orders": 5838,
+  "dim_product": 4901,
+  "dim_date": 739,
+  "dbt_tests": {
+    "passed": 37,
+    "total": 37
+  }
+}

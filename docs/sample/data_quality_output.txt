@@ -1,0 +1,67 @@
+
+== raw file
+  source_sheet     n            first_ts             last_ts
+Year 2009-2010 45252 2009-12-01 10:49:00 2010-12-09 17:27:00
+Year 2010-2011 45137 2010-12-01 10:03:00 2011-12-09 11:58:00
+raw rows: 90,389
+
+== rows by status (int_lines_classified; precedence order in the model)
+      line_status  n_rows  n_rows_no_customer          value  share_of_raw
+             sale   85068                7251 1,543,941.8500        0.9411
+overlap_duplicate    1338                   8    20,967.1600        0.0148
+  exact_duplicate    1168                   0     6,492.1000        0.0129
+           return    1089                   4   -15,977.2700        0.0120
+         reversal     579                   0  -265,757.0900        0.0064
+    reversed_sale     579                   0   265,757.0900        0.0064
+      non_product     363                  80   -34,779.8200        0.0040
+ stock_adjustment     129                 129         0.0000        0.0014
+       zero_price      49                  45         0.0000        0.0005
+      price_error      27                  22    39,835.7100        0.0003
+sheet overlap rows dropped (Dec 1-9 2010 present in both sheets): 1,338
+
+== missing customer id (in the cleaned fact)
+fact lines: 86,157; without customer id: 7,255 (8.4%)
+fact revenue: 1,527,964.58; from lines without customer id: 77,638.45 (5.1%)
+guest lines stay in the fact for product demand and are excluded from every customer analysis
+
+== cancellations
+cancellation lines (invoice prefix C, after de-duplication): 1,800
+matched to an identical earlier sale and removed with it: 579 pairs
+kept as returns (partial, or no matching sale in the data): 1,089
+
+== largest quantities and how they were handled
+  line_status invoice stock_code                    description  quantity  unit_price  customer_id          invoice_ts
+reversed_sale  581483      23843    PAPER CRAFT , LITTLE BIRDIE     80995        2.08        16446 2011-12-09 09:15:00
+     reversal C581484      23843    PAPER CRAFT , LITTLE BIRDIE    -80995        2.08        16446 2011-12-09 09:27:00
+reversed_sale  541431      23166 MEDIUM CERAMIC TOP STORAGE JAR     74215        1.04        12346 2011-01-18 10:01:00
+     reversal C541433      23166 MEDIUM CERAMIC TOP STORAGE JAR    -74215        1.04        12346 2011-01-18 10:17:00
+
+== price errors: unit price above 10x the product's median selling price
+lines: 27 (with a customer id: 5); value removed: 39,835.71
+invoice stock_code                    description  quantity  unit_price  median_unit_price  customer_id
+ 556444      22502 PICNIC BASKET WICKER 60 PIECES        60      649.50               5.95        15098
+ 556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
+C559739      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
+C558726      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
+C557624      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
+
+== non-product codes
+non_product_category   n      value
+   manual_adjustment 162 -36,785.25
+             postage 144  16,552.43
+            discount  23  -2,658.59
+             samples  14  -1,000.61
+                test  11     190.00
+             voucher   5     101.41
+                 fee   4 -11,179.21
+
+== cleaned model
+fct_invoice_lines: 86,157
+fct_orders: 3,456
+dim_customer: 498
+customers_with_orders: 495
+dim_product: 4,146
+dim_date: 739
+
+== dbt build
+data tests: 37 / 37 pass

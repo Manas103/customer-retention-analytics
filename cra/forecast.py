@@ -34,7 +34,7 @@ sales as (
 eligible as (
     select stock_code, sum(revenue) as revenue, count(*) as weeks_sold
     from sales group by stock_code
-    having count(*) >= 0.9 * (select count(*) from weeks)
+    having count(*) >= $min_share * (select count(*) from weeks)
 ),
 top as (select stock_code from eligible order by revenue desc, stock_code limit $n)
 select w.week_start, t.stock_code, coalesce(s.units, 0) as units
@@ -44,9 +44,9 @@ order by t.stock_code, w.week_start
 """
 
 
-def weekly_panel(con, n_products: int = 20) -> pd.DataFrame:
+def weekly_panel(con, n_products: int = 20, min_week_share: float = 0.9) -> pd.DataFrame:
     df = con.execute(WEEKLY_SQL, {"first": pd.Timestamp(FIRST_WEEK).date(), "last": pd.Timestamp(LAST_WEEK).date(),
-                                  "n": n_products}).df()
+                                  "n": n_products, "min_share": min_week_share}).df()
     wide = df.pivot(index="week_start", columns="stock_code", values="units").astype(float)
     return wide.sort_index()
 

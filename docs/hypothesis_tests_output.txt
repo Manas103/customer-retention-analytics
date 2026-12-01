@@ -1,0 +1,31 @@
+
+== H1 holiday-season acquisition: Q4 2010 vs Jan-Sep 2010 first orders, 90-day repeat
+H1: Q4 2010 250/773 = 0.3234; Jan-Sep 2010 1,104/2,580 = 0.4279; difference -0.1045 [95% CI -0.1418, -0.0657], z = -5.194, p = 2.061e-07
+
+== H2 first-basket size: above vs at-or-below the median first order (282.97), cohorts Jan 2010-Aug 2011
+H2: above median 993/2,132 = 0.4658; at or below 737/2,132 = 0.3457; difference +0.1201 [95% CI +0.0907, +0.1492], z = 7.984, p = 1.416e-15
+
+== H3 domestic vs international: UK vs non-UK, same cohorts
+H3: UK 1,563/3,865 = 0.4044; non-UK 167/399 = 0.4185; difference -0.0141 [95% CI -0.0655, +0.0357], z = -0.548, p = 0.5837
+
+== H4 year-over-year order value: Sep-Nov 2011 vs Sep-Nov 2010 (known customers' orders)
+H4: orders 2011 6,246, 2010 6,286; geometric-mean ratio 2011/2010 1.0378 [95% CI 1.0000, 1.0770], Welch t = 1.960, p = 0.05003
+    arithmetic means 2011 483.68 vs 2010 463.90: difference +19.78 [95% customer bootstrap CI -49.91, +91.32]
+
+== H5 returns and next-year activity: customers ordering in 2010, returned in 2010 vs not, ordered in 2011
+H5: returned in 2010 1,000/1,282 = 0.7800; no return 1,647/2,912 = 0.5656; difference +0.2144 [95% CI +0.1849, +0.2428], z = 13.260, p = 3.957e-40
+
+== Holm-Bonferroni across H1-H5, alpha 0.05
+H1: raw p = 2.061e-07, Holm-adjusted p = 6.182e-07 -> reject the null
+H2: raw p = 1.416e-15, Holm-adjusted p = 5.665e-15 -> reject the null
+H3: raw p = 0.5837, Holm-adjusted p = 0.5837 -> no evidence of a difference at this sample size
+H4: raw p = 0.05003, Holm-adjusted p = 0.1001 -> no evidence of a difference at this sample size
+H5: raw p = 3.957e-40, Holm-adjusted p = 1.978e-39 -> reject the null
+
+== power: retention offer to lapsing customers at 2011-09-01
+lapsing customers (ordered in the prior 365 days, not in the last 90): 2,399; reordered within 90 days without any offer: 836 = 0.3485 [Wilson 95% CI 0.3297, 0.3678]
+  +2 points (0.348 -> 0.368): 9,024 per arm, 18,048 total (does not fit in one quarter's 2,399)
+  +3 points (0.348 -> 0.378): 4,034 per arm, 8,068 total (does not fit in one quarter's 2,399)
+  +5 points (0.348 -> 0.398): 1,468 per arm, 2,936 total (does not fit in one quarter's 2,399)
+  +10 points (0.348 -> 0.448): 375 per arm, 750 total (fits in one quarter's 2,399)
+randomizing all 2,399 50/50: minimum detectable lift 5.54 points at alpha 0.05, power 0.8

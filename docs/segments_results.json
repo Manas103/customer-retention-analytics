@@ -1,0 +1,157 @@
+{
+  "month1_retention_new_cohorts": 0.20899357601713062,
+  "month3_retention_new_cohorts": 0.21083489681050657,
+  "month6_retention_new_cohorts": 0.18435046847303116,
+  "month12_retention_new_cohorts": 0.18437118437118438,
+  "dec2009_month1_retention": 0.3480546792849632,
+  "rfm_segments": [
+    {
+      "rfm_segment": "at_risk",
+      "customers": 824,
+      "revenue": 1410380.95,
+      "customer_share": 0.14114422747516273,
+      "revenue_share": 0.08641737176255636
+    },
+    {
+      "rfm_segment": "champions",
+      "customers": 1464,
+      "revenue": 11472820.95,
+      "customer_share": 0.25077081192189105,
+      "revenue_share": 0.7029668354506596
+    },
+    {
+      "rfm_segment": "hibernating",
+      "customers": 1512,
+      "revenue": 638185.09,
+      "customer_share": 0.2589928057553957,
+      "revenue_share": 0.039103107692889987
+    },
+    {
+      "rfm_segment": "loyal",
+      "customers": 1214,
+      "revenue": 2360725.41,
+      "customer_share": 0.2079479273723878,
+      "revenue_share": 0.14464722129527013
+    },
+    {
+      "rfm_segment": "needs_attention",
+      "customers": 382,
+      "revenue": 200790.88,
+      "customer_share": 0.06543336759164098,
+      "revenue_share": 0.012302931433873128
+    },
+    {
+      "rfm_segment": "recent",
+      "customers": 442,
+      "revenue": 237668.86000000002,
+      "customer_share": 0.07571085988352175,
+      "revenue_share": 0.014562532364750788
+    }
+  ],
+  "k_silhouette": 2,
+  "k_bic": 9,
+  "k_table": [
+    {
+      "k": 2,
+      "silhouette": 0.43815618000834067,
+      "inertia": 8587.78995429585,
+      "gmm_bic": 37091.06894924612
+    },
+    {
+      "k": 3,
+      "silhouette": 0.34569826582539415,
+      "inertia": 6380.96425778167,
+      "gmm_bic": 36510.392417057024
+    },
+    {
+      "k": 4,
+      "silhouette": 0.3621096476297533,
+      "inertia": 4980.7507568298715,
+      "gmm_bic": 20046.032442850097
+    },
+    {
+      "k": 5,
+      "silhouette": 0.3382741215813503,
+      "inertia": 4163.363887712535,
+      "gmm_bic": 19752.437179856286
+    },
+    {
+      "k": 6,
+      "silhouette": 0.33118628842110887,
+      "inertia": 3619.9279314342675,
+      "gmm_bic": 19532.208384021294
+    },
+    {
+      "k": 7,
+      "silhouette": 0.296367394424862,
+      "inertia": 3241.4396613878757,
+      "gmm_bic": 10499.941676497245
+    },
+    {
+      "k": 8,
+      "silhouette": 0.29764570553174763,
+      "inertia": 2951.034235642276,
+      "gmm_bic": 4349.49355646437
+    },
+    {
+      "k": 9,
+      "silhouette": 0.29027598048468206,
+      "inertia": 2710.9359275968936,
+      "gmm_bic": -2929.211767131806
+    },
+    {
+      "k": 10,
+      "silhouette": 0.28921327363228205,
+      "inertia": 2523.6956656772136,
+      "gmm_bic": 221.26268730869037
+    }
+  ],
+  "k_used": 4,
+  "gmm_collapsed_components": 5,
+  "kmeans_segments": [
+    {
+      "segment": 3,
+      "customers": 1173,
+      "median_recency_days": 16.0,
+      "median_orders": 13.0,
+      "median_revenue": 4861.72,
+      "revenue": 12003937.63,
+      "customer_share": 0.20092497430626927,
+      "revenue_share": 0.7355096087948789,
+      "name": "high-value active frequent"
+    },
+    {
+      "segment": 0,
+      "customers": 1465,
+      "median_recency_days": 179.0,
+      "median_orders": 4.0,
+      "median_revenue": 1429.95,
+      "revenue": 2681997.54,
+      "customer_share": 0.25094210346008905,
+      "revenue_share": 0.16433232346228271,
+      "name": "cooling repeat"
+    },
+    {
+      "segment": 1,
+      "customers": 1233,
+      "median_recency_days": 23.0,
+      "median_orders": 3.0,
+      "median_revenue": 712.04,
+      "revenue": 1026041.34,
+      "customer_share": 0.21120246659815006,
+      "revenue_share": 0.06286797614682152,
+      "name": "active repeat"
+    },
+    {
+      "segment": 2,
+      "customers": 1967,
+      "median_recency_days": 400.0,
+      "median_orders": 1.0,
+      "median_revenue": 264.5,
+      "revenue": 608595.63,
+      "customer_share": 0.3369304556354916,
+      "revenue_share": 0.0372900915960168,
+      "name": "lapsed one-or-two-order"
+    }
+  ]
+}

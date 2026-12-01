@@ -1,0 +1,91 @@
+
+== panel: customers with an order in the 365 days before each cutoff; churned = no order in the next 90
+cutoff 2010-06-01: 2,679 customers, churn rate 0.503
+cutoff 2010-09-01: 3,295 customers, churn rate 0.417
+cutoff 2010-12-01: 4,227 customers, churn rate 0.668
+cutoff 2011-03-01: 4,251 customers, churn rate 0.632
+cutoff 2011-06-01: 4,317 customers, churn rate 0.634
+cutoff 2011-09-01: 4,315 customers, churn rate 0.505
+note: before 2010-12-01 the 365-day lookback is cut short by the data start (2009-12-01)
+
+== test cutoff 2010-12-01: train on 2010-06-01, 2010-09-01 (5,974 rows), test 4,227 customers, churn rate 0.668
+   model   auc  auc_lo  auc_hi  pr_auc  pr_lo  pr_hi  prec@500  lift  capture  rev_capture  brier   ece  mean_pred
+ recency 0.705   0.688   0.721   0.821  0.805  0.834     0.894 1.338    0.158        0.089    NaN   NaN        NaN
+logistic 0.790   0.776   0.804   0.859  0.845  0.873     0.900 1.347    0.159        0.030  0.231 0.249      0.419
+lightgbm 0.778   0.764   0.792   0.849  0.833  0.863     0.890 1.332    0.158        0.060  0.249 0.271      0.397
+paired bootstrap AUC differences (95% CI):
+  recency - logistic: -0.0857 [-0.0996, -0.0684]
+  recency - lightgbm: -0.0735 [-0.0882, -0.0567]
+  logistic - lightgbm: +0.0122 [+0.0064, +0.0177]
+
+== test cutoff 2011-03-01: train on 2010-06-01, 2010-09-01, 2010-12-01 (10,201 rows), test 4,251 customers, churn rate 0.632
+   model   auc  auc_lo  auc_hi  pr_auc  pr_lo  pr_hi  prec@500  lift  capture  rev_capture  brier   ece  mean_pred
+ recency 0.714   0.700   0.729   0.782  0.762  0.800     0.832 1.316    0.155        0.084    NaN   NaN        NaN
+logistic 0.768   0.753   0.783   0.814  0.796  0.831     0.846 1.338    0.157        0.049  0.188 0.095      0.537
+lightgbm 0.750   0.735   0.766   0.800  0.783  0.821     0.838 1.326    0.156        0.113  0.189 0.065      0.576
+paired bootstrap AUC differences (95% CI):
+  recency - logistic: -0.0548 [-0.0655, -0.0405]
+  recency - lightgbm: -0.0368 [-0.0495, -0.0243]
+  logistic - lightgbm: +0.0180 [+0.0108, +0.0261]
+
+== test cutoff 2011-06-01: train on 2010-06-01, 2010-09-01, 2010-12-01, 2011-03-01 (14,452 rows), test 4,317 customers, churn rate 0.634
+   model   auc  auc_lo  auc_hi  pr_auc  pr_lo  pr_hi  prec@500  lift  capture  rev_capture  brier   ece  mean_pred
+ recency 0.746   0.729   0.759   0.816  0.800  0.834     0.870 1.373    0.159        0.077    NaN   NaN        NaN
+logistic 0.797   0.781   0.809   0.837  0.818  0.854     0.872 1.376    0.159        0.043  0.167 0.026      0.625
+lightgbm 0.797   0.781   0.808   0.837  0.819  0.853     0.894 1.411    0.163        0.066  0.168 0.030      0.628
+paired bootstrap AUC differences (95% CI):
+  recency - logistic: -0.0510 [-0.0619, -0.0413]
+  recency - lightgbm: -0.0509 [-0.0615, -0.0414]
+  logistic - lightgbm: +0.0001 [-0.0045, +0.0050]
+
+== test cutoff 2011-09-01: train on 2010-06-01, 2010-09-01, 2010-12-01, 2011-03-01, 2011-06-01 (18,769 rows), test 4,315 customers, churn rate 0.505
+   model   auc  auc_lo  auc_hi  pr_auc  pr_lo  pr_hi  prec@500  lift  capture  rev_capture  brier   ece  mean_pred
+ recency 0.707   0.691   0.722   0.678  0.651  0.701     0.740 1.467    0.170        0.100    NaN   NaN        NaN
+logistic 0.769   0.756   0.783   0.726  0.702  0.751     0.782 1.550    0.180        0.055  0.205 0.108      0.613
+lightgbm 0.762   0.749   0.777   0.725  0.703  0.748     0.782 1.550    0.180        0.074  0.209 0.118      0.623
+paired bootstrap AUC differences (95% CI):
+  recency - logistic: -0.0625 [-0.0718, -0.0534]
+  recency - lightgbm: -0.0555 [-0.0649, -0.0455]
+  logistic - lightgbm: +0.0070 [+0.0026, +0.0112]
+LightGBM gain importance at the last cutoff (share of total):
+  orders_180: 0.339
+  orders_365: 0.108
+  mean_gap_days: 0.081
+  revenue_90: 0.057
+  recency_days: 0.055
+  revenue_365: 0.048
+  units_365: 0.041
+  tenure_days: 0.040
+
+== pooled over the 4 test cutoffs
+H6 LightGBM AUC > logistic AUC with the 95% CI excluding zero: 0 of 4 cutoffs (logistic significantly higher: 3)
+LightGBM AUC > recency rule (CI excludes zero): 4 of 4; logistic > recency: 4 of 4
+logistic calibration, pooled (17,110 customer-quarters): Brier 0.1975, ECE 0.0732
+  bin n= 1711  predicted 0.073  observed 0.124
+  bin n= 1711  predicted 0.225  observed 0.357
+  bin n= 1711  predicted 0.363  observed 0.472
+  bin n= 1711  predicted 0.476  observed 0.585
+  bin n= 1711  predicted 0.568  observed 0.661
+  bin n= 1711  predicted 0.640  observed 0.744
+  bin n= 1711  predicted 0.699  observed 0.754
+  bin n= 1711  predicted 0.758  observed 0.772
+  bin n= 1711  predicted 0.815  observed 0.805
+  bin n= 1711  predicted 0.872  observed 0.818
+lightgbm calibration, pooled (17,110 customer-quarters): Brier 0.2034, ECE 0.0751
+  bin n= 1711  predicted 0.062  observed 0.157
+  bin n= 1711  predicted 0.219  observed 0.372
+  bin n= 1711  predicted 0.367  observed 0.486
+  bin n= 1711  predicted 0.490  observed 0.577
+  bin n= 1711  predicted 0.585  observed 0.659
+  bin n= 1711  predicted 0.656  observed 0.700
+  bin n= 1711  predicted 0.715  observed 0.765
+  bin n= 1711  predicted 0.768  observed 0.786
+  bin n= 1711  predicted 0.821  observed 0.776
+  bin n= 1711  predicted 0.882  observed 0.815
+recency: mean over cutoffs at 500 contacts per quarter: precision 0.834, lift 1.37, churners captured 0.161
+logistic: mean over cutoffs at 500 contacts per quarter: precision 0.850, lift 1.40, churners captured 0.164
+lightgbm: mean over cutoffs at 500 contacts per quarter: precision 0.851, lift 1.40, churners captured 0.164
+logistic x revenue_365 (expected revenue at risk): precision 0.492, churners captured 0.094, churners' prior-year revenue captured 0.363
+  vs recency ranking: churners' prior-year revenue captured 0.087
+  vs logistic ranking: churners' prior-year revenue captured 0.044
+  vs lightgbm ranking: churners' prior-year revenue captured 0.078

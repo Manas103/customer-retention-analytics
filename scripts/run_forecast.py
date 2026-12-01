@@ -61,10 +61,11 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--products", type=int, default=20)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--min-week-share", type=float, default=0.9)
     args = ap.parse_args()
     r = Report("forecast")
     con = connect()
-    wide = F.weekly_panel(con, args.products)
+    wide = F.weekly_panel(con, args.products, args.min_week_share)
     weeks = wide.index
     Y = wide.to_numpy().T  # (series, weeks)
     woy = np.array([pd.Timestamp(w).isocalendar().week for w in weeks])
