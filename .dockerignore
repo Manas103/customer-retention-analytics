@@ -1,0 +1,9 @@
+.venv
+.git
+data
+repro_out
+sample_out
+warehouse/target
+warehouse/logs
+**/__pycache__
+.pytest_cache

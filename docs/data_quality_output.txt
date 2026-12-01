@@ -5,14 +5,14 @@ Year 2009-2010 525461 2009-12-01 07:45:00 2010-12-09 20:01:00
 Year 2010-2011 541910 2010-12-01 08:26:00 2011-12-09 12:50:00
 raw rows: 1,067,371
 
-== rows by status (int_lines_classified; precedence order in the model)
+== rows by status (int_lines_classified), most rows first
         line_status  n_rows  n_rows_no_customer           value  share_of_raw
                sale  996613              226021 19,047,172.4800        0.9337
   overlap_duplicate   22523                7720    377,488.4500        0.0211
              return   11924                 325   -174,353.7800        0.0112
     exact_duplicate   11812                 136     54,228.4200        0.0111
-      reversed_sale    5983                   0    541,740.3600        0.0056
            reversal    5983                   0   -541,740.3600        0.0056
+      reversed_sale    5983                   0    541,740.3600        0.0056
         non_product    5814                2154     75,712.1300        0.0054
    stock_adjustment    3391                3391          0.0000        0.0032
          zero_price    2571                2511          0.0000        0.0024
@@ -44,7 +44,7 @@ invoice stock_code                    description  quantity  unit_price  median_
  556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
  511117      22644 CERAMIC CHERRY CAKE MONEY BANK         6       18.00               1.45        12471
  567656      40016  CHINESE DRAGON PAPER LANTERNS         2        8.29               0.42        14096
-C558726      17003             BROCADE RING PURSE        -1       57.60               0.29        16422
+C559739      17003             BROCADE RING PURSE        -1       57.60               0.29        16422
 
 == non-product codes
 non_product_category    n       value

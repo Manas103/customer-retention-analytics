@@ -26,8 +26,8 @@ def main() -> None:
     r.line(f"raw rows: {n_raw:,}")
     r.data["raw_rows"] = n_raw
 
-    r.section("rows by status (int_lines_classified; precedence order in the model)")
-    st = q("select line_status, n_rows, n_rows_no_customer, value from analytics.dq_line_status order by n_rows desc")
+    r.section("rows by status (int_lines_classified), most rows first")
+    st = q("select line_status, n_rows, n_rows_no_customer, value from analytics.dq_line_status order by n_rows desc, line_status")
     st["share_of_raw"] = st.n_rows / n_raw
     r.table(st, "{:,.4f}")
     r.data["status"] = {row.line_status: {"rows": int(row.n_rows), "value": float(row.value)}
@@ -71,7 +71,7 @@ def main() -> None:
 
     r.section("non-product codes")
     np_ = q("select non_product_category, count(*) n, round(sum(line_value), 2) value from staging.int_lines_classified "
-            "where line_status = 'non_product' group by 1 order by n desc")
+            "where line_status = 'non_product' group by 1 order by n desc, 1")
     r.table(np_, "{:,.2f}")
 
     r.section("cleaned model")

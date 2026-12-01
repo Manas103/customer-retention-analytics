@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # unit tests (including a dbt build on hand-made rows) and a smoke run of every stage on the
+    # committed sample of the real data: dbt build with all data tests, quality, segments, churn,
+    # CLV, forecasting, hypothesis tests; the sample's data-quality counts must match docs/sample/
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: unit tests
+        run: python -m pytest tests -q
+      - name: sample pipeline (dbt build + every model stage)
+        run: bash scripts/ci_sample.sh
+      - name: no em or en dashes
+        run: "! grep -rlP '[\x{2013}\x{2014}]' --exclude-dir=.git --exclude='*.parquet' --exclude='*.png' ."
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t customer-retention-analytics .
+      - run: docker run --rm customer-retention-analytics

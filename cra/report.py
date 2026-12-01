@@ -32,9 +32,9 @@ class Report:
     def save(self, out: Path | None = None) -> Path:
         out = out or out_dir()
         p = out / f"{self.name}_output.txt"
-        p.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
+        p.write_text("\n".join(self.lines) + "\n", encoding="utf-8", newline="\n")
         (out / f"{self.name}_results.json").write_text(json.dumps(self.data, indent=2, default=_jsonable) + "\n",
-                                                       encoding="utf-8")
+                                                       encoding="utf-8", newline="\n")
         return p
 
 

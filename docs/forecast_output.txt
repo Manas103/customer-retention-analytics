@@ -25,12 +25,15 @@ origins: 12 (last observed weeks 2010-12-27 .. 2011-10-31), horizon 1-4 weeks; t
 
 == all test weeks
          model   WAPE   MAPE   MASE   n  WAPE_lo  WAPE_hi  vs_snaive_lo  vs_snaive_hi
-seasonal_naive 0.6633 1.6130 1.1418 960   0.5867   0.7638        0.0000        0.0000
-         naive 0.6729 1.1796 1.0484 960   0.6017   0.7390       -0.0838        0.0876
-           ets 0.5349 0.8353 0.8577 960   0.4836   0.5887       -0.2291       -0.0485
-         arima 0.5319 0.8126 0.8682 960   0.4909   0.5831       -0.2224       -0.0611
-      lightgbm 0.5157 1.2317 0.8353 960   0.4560   0.5736       -0.2492       -0.0797
+seasonal_naive 0.6633 1.6130 1.1418 960   0.5890   0.7671        0.0000        0.0000
+         naive 0.6729 1.1796 1.0484 960   0.5966   0.7448       -0.0910        0.0871
+           ets 0.5349 0.8353 0.8577 960   0.4823   0.5903       -0.2294       -0.0494
+         arima 0.5319 0.8126 0.8682 960   0.4903   0.5795       -0.2221       -0.0622
+      lightgbm 0.5157 1.2317 0.8353 960   0.4580   0.5742       -0.2413       -0.0772
 WAPE CIs: 95% bootstrap over products; vs_snaive: WAPE minus seasonal naive's on the same resample
+WAPE lightgbm - arima: -0.0162 [-0.0571, +0.0258]
+WAPE lightgbm - ets: -0.0192 [-0.0512, +0.0171]
+WAPE arima - ets: -0.0030 [-0.0229, +0.0223]
 
 == by horizon (WAPE)
  h  seasonal_naive  naive    ets  arima  lightgbm
@@ -46,13 +49,16 @@ seasonal_naive 0.6008 1.3713 1.2052 260
            ets 0.5355 0.7079 1.0210 260
          arima 0.5246 0.6957 1.0211 260
       lightgbm 0.4380 0.7499 0.8616 260
+WAPE lightgbm - arima: -0.0867 [-0.1247, -0.0495] (95% bootstrap over products)
+WAPE lightgbm - ets: -0.0975 [-0.1448, -0.0292] (95% bootstrap over products)
+WAPE lightgbm - seasonal_naive: -0.1629 [-0.3263, -0.0391] (95% bootstrap over products)
 
 == fit + forecast time per model, all origins (machine-dependent; shared desktop)
   seasonal_naive: 0.00 s
   naive: 0.00 s
-  ets: 3.66 s
-  arima: 31.19 s
-  lightgbm: 1.62 s
+  ets: 4.81 s
+  arima: 42.37 s
+  lightgbm: 2.94 s
 
 == holiday season, total weekly revenue (all product lines, guests included)
 2010: Feb-Jul mean weekly revenue 149,016; Sep-Nov mean 262,179 (x1.759); peak week 2010-11-08 at 365,470

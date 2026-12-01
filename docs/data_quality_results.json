@@ -17,13 +17,13 @@
       "rows": 11812,
       "value": 54228.42
     },
-    "reversed_sale": {
-      "rows": 5983,
-      "value": 541740.36
-    },
     "reversal": {
       "rows": 5983,
       "value": -541740.36
+    },
+    "reversed_sale": {
+      "rows": 5983,
+      "value": 541740.36
     },
     "non_product": {
       "rows": 5814,

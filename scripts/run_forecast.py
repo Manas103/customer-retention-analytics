@@ -130,6 +130,15 @@ def main() -> None:
     r.section(f"holiday run-up only (test weeks from 2011-09-05, {q4.week.nunique()} weeks)")
     tq = summarize(q4)
     r.table(tq, "{:.4f}")
+    cq = boot_by_series(q4, args.boot, seed=6)
+    for k in ("lightgbm - arima", "lightgbm - ets"):
+        a, b = k.split(" - ")
+        est = float(tq.set_index("model").WAPE[a] - tq.set_index("model").WAPE[b])
+        r.line(f"WAPE {k}: {est:+.4f} [{cq[k]['lo']:+.4f}, {cq[k]['hi']:+.4f}] (95% bootstrap over products)")
+        r.data[f"q4 {k}"] = {"est": est, **cq[k]}
+    wq = tq.set_index("model").WAPE
+    r.line(f"WAPE lightgbm - seasonal_naive: {wq['lightgbm'] - wq['seasonal_naive']:+.4f} "
+           f"[{cq['lightgbm']['diff_lo']:+.4f}, {cq['lightgbm']['diff_hi']:+.4f}] (95% bootstrap over products)")
     r.data["q4"] = tq.to_dict(orient="records")
 
     r.section("fit + forecast time per model, all origins (machine-dependent; shared desktop)")
@@ -164,6 +173,16 @@ def main() -> None:
     r.line(f"seasonal naive (same week last year) on total revenue, test weeks from 2011-09-05: WAPE {sn_wape:.4f}")
     out.update(yoy_sep_nov=yoy, yoy_feb_jul=yoy_base, total_snaive_q4_wape=sn_wape)
     r.data["holiday"] = out
+    con.close()
+    # backtest forecasts and the weekly actuals, for the dashboard
+    import duckdb
+    from cra.paths import duckdb_path
+    hist = wide.reset_index().melt(id_vars="week_start", var_name="series", value_name="units")
+    weekly_total = tot.reset_index().rename(columns={"index": "week_start"})
+    with duckdb.connect(str(duckdb_path())) as w:
+        w.execute("create or replace table analytics.forecast_backtest as select * from df")
+        w.execute("create or replace table analytics.weekly_units as select * from hist")
+        w.execute("create or replace table analytics.weekly_revenue as select * from weekly_total")
     r.save()
 
 

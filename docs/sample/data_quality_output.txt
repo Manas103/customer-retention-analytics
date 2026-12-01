@@ -5,7 +5,7 @@ Year 2009-2010 45252 2009-12-01 10:49:00 2010-12-09 17:27:00
 Year 2010-2011 45137 2010-12-01 10:03:00 2011-12-09 11:58:00
 raw rows: 90,389
 
-== rows by status (int_lines_classified; precedence order in the model)
+== rows by status (int_lines_classified), most rows first
       line_status  n_rows  n_rows_no_customer          value  share_of_raw
              sale   85068                7251 1,543,941.8500        0.9411
 overlap_duplicate    1338                   8    20,967.1600        0.0148
@@ -42,8 +42,8 @@ invoice stock_code                    description  quantity  unit_price  median_
  556444      22502 PICNIC BASKET WICKER 60 PIECES        60      649.50               5.95        15098
  556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
 C559739      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
-C558726      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
 C557624      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
+C558726      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
 
 == non-product codes
 non_product_category   n      value

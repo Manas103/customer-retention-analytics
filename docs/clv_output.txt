@@ -2,6 +2,7 @@
 == [planned] calibration: orders up to 2010-12-09; holdout: the next 365 days
 customers: 4,274; with a repeat purchase day in calibration: 2,801
 holdout: 2,685 of them bought again; actual purchase days 12,125, revenue 6,553,115.13
+fit: maximum likelihood, L2 penalizer 0.0
 BG/NBD parameters: r=0.8877, alpha=72.8257, a=0.1568, b=89.7913
 Gamma-Gamma parameters: p=2.2374, q=3.6438, v=488.8482
 Gamma-Gamma assumes spend is independent of frequency: Pearson r = 0.1773 over 2,801 repeat customers
@@ -11,13 +12,13 @@ implied probability of dropping out after a repeat purchase, a/(a+b) = 0.0017
                 model    MAE   RMSE  spearman  total_pred  total_actual  total_bias_pct
                BG/NBD 2.5048 3.5914    0.5739 18,629.5023   12,125.0000         53.6454
 same window last year 2.1275 3.4913    0.5909 16,080.0000   12,125.0000         32.6186
-MAE difference BG/NBD minus baseline: +0.3773 [+0.3285, +0.4354] (95% paired bootstrap)
+MAE difference BG/NBD minus baseline: +0.3773 [+0.3224, +0.4317] (95% paired bootstrap)
 
 == revenue in the holdout window, per customer
                 model        MAE  spearman  top10%_capture  top20%_capture     total_pred   total_actual  total_bias_pct
  BG/NBD x Gamma-Gamma 1,267.2050    0.5847          0.6103          0.7505 8,770,272.7903 6,553,115.1300         33.8336
 same window last year 1,073.3815    0.6211          0.6136          0.7431 8,147,710.3800 6,553,115.1300         24.3334
-MAE difference model minus baseline: +193.82 [+139.73, +248.45] (95% paired bootstrap)
+MAE difference model minus baseline: +193.82 [+141.81, +242.25] (95% paired bootstrap)
 oracle top 10% (customers ranked by their own holdout revenue) holds 0.6936 of it
 
 == actual vs predicted holdout purchase days, by calibration repeat count
@@ -39,6 +40,7 @@ repeat_days  customers  actual  bgnbd  naive
 == [follow-up] calibration: orders up to 2011-06-09; holdout: the next 183 days
 customers: 4,936; with a repeat purchase day in calibration: 3,327
 holdout: 2,567 of them bought again; actual purchase days 7,722, revenue 4,283,642.72
+fit: maximum likelihood, L2 penalizer 0.0
 BG/NBD parameters: r=0.6839, alpha=66.8177, a=0.1482, b=3.2072
 Gamma-Gamma parameters: p=2.3995, q=3.5514, v=422.1021
 Gamma-Gamma assumes spend is independent of frequency: Pearson r = 0.1324 over 3,327 repeat customers
@@ -48,13 +50,13 @@ implied probability of dropping out after a repeat purchase, a/(a+b) = 0.0442
                 model    MAE   RMSE  spearman  total_pred  total_actual  total_bias_pct
                BG/NBD 1.0437 1.7777    0.6238  7,606.8736    7,722.0000         -1.4909
 same window last year 1.3594 2.2572    0.4304  9,456.0000    7,722.0000         22.4553
-MAE difference BG/NBD minus baseline: -0.3157 [-0.3565, -0.2761] (95% paired bootstrap)
+MAE difference BG/NBD minus baseline: -0.3157 [-0.3533, -0.2749] (95% paired bootstrap)
 
 == revenue in the holdout window, per customer
                 model      MAE  spearman  top10%_capture  top20%_capture     total_pred   total_actual  total_bias_pct
  BG/NBD x Gamma-Gamma 561.5134    0.6257          0.6343          0.7596 3,609,064.7558 4,283,642.7200        -15.7478
 same window last year 654.0871    0.4763          0.5981          0.7231 4,763,292.6700 4,283,642.7200         11.1972
-MAE difference model minus baseline: -92.57 [-130.30, -50.97] (95% paired bootstrap)
+MAE difference model minus baseline: -92.57 [-132.16, -51.34] (95% paired bootstrap)
 oracle top 10% (customers ranked by their own holdout revenue) holds 0.7096 of it
 
 == actual vs predicted holdout purchase days, by calibration repeat count
