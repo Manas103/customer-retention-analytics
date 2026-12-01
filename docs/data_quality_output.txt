@@ -44,7 +44,7 @@ invoice stock_code                    description  quantity  unit_price  median_
  556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
  511117      22644 CERAMIC CHERRY CAKE MONEY BANK         6       18.00               1.45        12471
  567656      40016  CHINESE DRAGON PAPER LANTERNS         2        8.29               0.42        14096
-C559739      17003             BROCADE RING PURSE        -1       57.60               0.29        16422
+C557624      17003             BROCADE RING PURSE        -1       57.60               0.29        16422
 
 == non-product codes
 non_product_category    n       value

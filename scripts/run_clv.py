@@ -66,6 +66,12 @@ def run_split(r, con, CALIB_END, HOLDOUT_DAYS, kind, n_boot) -> dict:
     r.line(f"implied probability of dropping out after a repeat purchase, a/(a+b) = {a_ / (a_ + b_):.4f}")
 
     p = clv.naive(clv.predict(bgf, ggf, df, HOLDOUT_DAYS))
+    if not np.isfinite(p.pred_revenue).all():
+        # seen on the small CI sample: the penalized fit puts both dropout parameters at 0, where the
+        # conditional expectation is 0/0; there is nothing honest to score, so say so and stop
+        r.line("BG/NBD fit is degenerate (dropout parameters at the boundary): predictions undefined, split not scored")
+        out["degenerate"] = True
+        return out
     ya, ra = p.holdout_purchases.to_numpy(float), p.holdout_revenue.to_numpy(float)
 
     r.section("purchase days in the holdout window, per customer")

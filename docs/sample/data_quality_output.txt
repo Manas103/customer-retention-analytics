@@ -41,9 +41,9 @@ lines: 27 (with a customer id: 5); value removed: 39,835.71
 invoice stock_code                    description  quantity  unit_price  median_unit_price  customer_id
  556444      22502 PICNIC BASKET WICKER 60 PIECES        60      649.50               5.95        15098
  556446      22502 PICNIC BASKET WICKER 60 PIECES         1      649.50               5.95        15098
-C559739      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
 C557624      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
 C558726      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
+C559739      17003             BROCADE RING PURSE        -1       57.60               0.21        16422
 
 == non-product codes
 non_product_category   n      value

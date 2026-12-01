@@ -23,7 +23,8 @@ jobs:
         run: bash scripts/ci_sample.sh
       - name: no em or en dashes
         run: |
-          if grep -rlP '[\x{2013}\x{2014}]' --exclude-dir=.git --exclude='*.parquet' --exclude='*.png' .; then
+          # tracked files only (the sample run writes a DuckDB file whose bytes are not text)
+          if git ls-files -z | grep -zv -e '\.parquet$' -e '\.png$' | xargs -0 grep -lP '[\x{2013}\x{2014}]'; then
             echo "em or en dash found"; exit 1
           fi
 

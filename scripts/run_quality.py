@@ -66,7 +66,7 @@ def main() -> None:
     r.line(f"lines: {int(pe.n):,} (with a customer id: {int(pe.with_customer):,}); value removed: {pe.value:,.2f}")
     ex = q("select invoice, stock_code, description, quantity, unit_price, median_unit_price, customer_id "
            "from staging.int_lines_classified where line_status = 'price_error' and customer_id is not null "
-           "order by quantity * unit_price desc limit 5")
+           "order by quantity * unit_price desc, line_id limit 5")
     r.table(ex, "{:.2f}")
 
     r.section("non-product codes")
