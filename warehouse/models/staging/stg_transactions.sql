@@ -13,7 +13,9 @@ typed as (
         trim(StockCode)                                           as stock_code,
         nullif(trim(Description), '')                             as description,
         Quantity                                                  as quantity,
-        Price                                                     as unit_price,
+        -- prices carry at most 3 decimals; DECIMAL keeps every sum exact, so parallel aggregation
+        -- cannot change a total in the last bit between runs (it did with DOUBLE, and LightGBM noticed)
+        cast(Price as decimal(18, 3))                             as unit_price,
         InvoiceDate                                               as invoice_ts,
         cast(InvoiceDate as date)                                 as invoice_date,
         CustomerID                                                as customer_id,
