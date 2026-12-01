@@ -1,0 +1,19 @@
+stock_code,category
+POST,postage
+DOT,postage
+C2,postage
+C3,postage
+M,manual_adjustment
+m,manual_adjustment
+ADJUST,manual_adjustment
+ADJUST2,manual_adjustment
+D,discount
+S,samples
+BANK CHARGES,fee
+AMAZONFEE,fee
+CRUK,fee
+B,bad_debt
+TEST001,test
+TEST002,test
+GIFT,voucher
+PADS,manual_adjustment

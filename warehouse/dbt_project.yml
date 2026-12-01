@@ -1,0 +1,35 @@
+name: retail_warehouse
+version: "1.0.0"
+config-version: 2
+profile: retail_warehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # the last day in the dataset; analyses that need "today" use this, never the wall clock
+  snapshot_date: "2011-12-09"
+  # a unit price above this multiple of the product's median price is treated as a keying error
+  price_error_multiple: 10
+
+models:
+  retail_warehouse:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: table
+    marts:
+      +materialized: table
+    analytics:
+      +schema: analytics
+      +materialized: table
+
+seeds:
+  retail_warehouse:
+    +schema: staging

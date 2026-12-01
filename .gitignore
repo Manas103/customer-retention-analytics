@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/
+repro_out/
+sample_out/
+.streamlit/secrets.toml

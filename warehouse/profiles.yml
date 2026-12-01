@@ -1,0 +1,7 @@
+retail_warehouse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CRA_DUCKDB', '../data/warehouse.duckdb') }}"
+      threads: 2
