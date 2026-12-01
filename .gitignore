@@ -10,3 +10,4 @@ logs/
 repro_out/
 sample_out/
 .streamlit/secrets.toml
+warehouse/.user.yml
