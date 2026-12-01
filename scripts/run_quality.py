@@ -1,4 +1,4 @@
-"""Data-quality findings with counts: what each cleaning rule took out of the raw file, and why.
+"""Data quality findings with counts: what each cleaning rule took out of the raw file, and why.
 
 All counts are deterministic for a given input file."""
 from __future__ import annotations
@@ -64,10 +64,18 @@ def main() -> None:
     pe = q("select count(*) n, count(customer_id) with_customer, sum(line_value) value from staging.int_lines_classified "
            "where line_status = 'price_error'").iloc[0]
     r.line(f"lines: {int(pe.n):,} (with a customer id: {int(pe.with_customer):,}); value removed: {pe.value:,.2f}")
-    ex = q("select invoice, stock_code, description, quantity, unit_price, median_unit_price, customer_id "
+    ex = q("select invoice, stock_code, description, quantity, unit_price, median_unit_price, customer_id, line_value "
            "from staging.int_lines_classified where line_status = 'price_error' and customer_id is not null "
            "order by quantity * unit_price desc, line_id limit 5")
     r.table(ex, "{:.2f}")
+
+    r.line("same-day manual adjustments by the customers with price errors (how such errors were reversed):")
+    adj = q("select a.invoice, a.stock_code, a.description, a.quantity, a.unit_price, a.customer_id, a.invoice_ts "
+            "from staging.int_lines_classified a join (select distinct customer_id, invoice_date from "
+            "staging.int_lines_classified where line_status = 'price_error' and customer_id is not null) e "
+            "using (customer_id, invoice_date) where a.non_product_category = 'manual_adjustment' "
+            "and a.line_status = 'non_product' order by a.invoice_ts, a.line_id")
+    r.table(adj, "{:.2f}")
 
     r.section("non-product codes")
     np_ = q("select non_product_category, count(*) n, round(sum(line_value), 2) value from staging.int_lines_classified "

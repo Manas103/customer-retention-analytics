@@ -21,6 +21,7 @@ $PY scripts/run_hypothesis_tests.py
 if [ "$CRA_OUT" != "docs" ]; then
   for f in docs/*_output.txt; do
     b=$(basename "$f")
+    [ -f "$CRA_OUT/$b" ] || continue   # e.g. test_output.txt comes from pytest, not from this script
     if diff -q <(grep -v ' s$' "$f") <(grep -v ' s$' "$CRA_OUT/$b") >/dev/null; then echo "match: $b"; else echo "DIFFERS: $b"; fi
   done
 fi

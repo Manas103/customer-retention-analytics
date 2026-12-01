@@ -1,3 +1,5 @@
+# Dimensional modeling of the retailer's transactions: staging (typed source rows, one status per row),
+# then fact tables (invoice lines, orders) and dimensions (customer, product, date), then analytics marts.
 name: retail_warehouse
 version: "1.0.0"
 config-version: 2
