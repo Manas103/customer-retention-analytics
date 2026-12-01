@@ -22,7 +22,10 @@ jobs:
       - name: sample pipeline (dbt build + every model stage)
         run: bash scripts/ci_sample.sh
       - name: no em or en dashes
-        run: "! grep -rlP '[\x{2013}\x{2014}]' --exclude-dir=.git --exclude='*.parquet' --exclude='*.png' ."
+        run: |
+          if grep -rlP '[\x{2013}\x{2014}]' --exclude-dir=.git --exclude='*.parquet' --exclude='*.png' .; then
+            echo "em or en dash found"; exit 1
+          fi
 
   docker:
     runs-on: ubuntu-24.04
